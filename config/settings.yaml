@@ -1,0 +1,42 @@
+# ============================================================
+#  Crypto Scalping Bot - Configuration
+#  ⚠️  NEVER commit your real API keys to GitHub
+# ============================================================
+
+binance:
+  api_key: ""          # Set via env var BINANCE_API_KEY
+  api_secret: ""       # Set via env var BINANCE_API_SECRET
+  testnet: true        # ← START WITH TRUE! Switch to false for real trading
+
+trading:
+  symbol: "BTCUSDT"           # Trading pair
+  timeframe: "1m"             # 1-minute candles for scalping
+  leverage: 3                 # 3x leverage on $10 = $30 exposure
+  initial_capital: 10.0       # USD
+  max_position_pct: 0.90      # Use up to 90% of capital per trade
+  margin_type: "ISOLATED"     # ISOLATED = limits loss to that trade only
+
+risk:
+  stop_loss_pct: 0.004        # 0.4% stop loss (tight for scalping)
+  take_profit_pct: 0.008      # 0.8% take profit (2:1 RR ratio)
+  max_daily_loss_pct: 0.10    # Stop trading if daily loss > 10%
+  max_consecutive_losses: 4   # Pause after 4 consecutive losses
+  trailing_stop: true         # Enable trailing stop loss
+  trailing_stop_pct: 0.003    # Trailing stop activates 0.3% after entry
+
+strategy:
+  ema_fast: 8                 # Fast EMA period
+  ema_slow: 21                # Slow EMA period
+  rsi_period: 14              # RSI period
+  rsi_overbought: 70          # RSI overbought threshold
+  rsi_oversold: 30            # RSI oversold threshold
+  volume_multiplier: 1.5      # Volume must be 1.5x average to trade
+  min_candles: 50             # Minimum candles before trading
+
+notifications:
+  telegram_enabled: false
+  telegram_bot_token: ""      # Set via env var TELEGRAM_TOKEN
+  telegram_chat_id: ""        # Set via env var TELEGRAM_CHAT_ID
+  notify_on_trade: true
+  notify_on_error: true
+  notify_daily_summary: true
